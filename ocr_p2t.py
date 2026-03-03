@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PDF 扫描件 OCR 转 TXT
+ocr_p2t：PDF 扫描件 OCR 转 TXT
 将 PDF 每一页当作图片进行 OCR（支持中英文），合并为一个大 txt 文件，并显示处理进度。
 """
 
@@ -45,7 +45,8 @@ def pdf_page_to_array(page, dpi=200):
 
 
 def _checkpoint_path(txt_path: Path) -> Path:
-    return txt_path.parent / f".pdf_ocr_checkpoint_{txt_path.stem}.json"
+    """ocr_p2t 进度 checkpoint 文件路径。"""
+    return txt_path.parent / f".ocr_p2t_checkpoint_{txt_path.stem}.json"
 
 
 def _load_checkpoint(txt_path: Path, pdf_path: Path, total: int, dpi: int) -> int:
@@ -70,6 +71,7 @@ def _load_checkpoint(txt_path: Path, pdf_path: Path, total: int, dpi: int) -> in
 
 
 def _save_checkpoint(txt_path: Path, pdf_path: Path, total: int, dpi: int, last_completed_page: int) -> None:
+    """保存 ocr_p2t 进度 checkpoint。"""
     cp_path = _checkpoint_path(txt_path)
     try:
         with open(cp_path, "w", encoding="utf-8") as f:
@@ -96,7 +98,7 @@ def ocr_pdf_to_txt(
     no_checkpoint: bool = False,
 ):
     """
-    对 PDF 逐页 OCR，输出一个 txt 文件。
+    ocr_p2t：对 PDF 逐页 OCR，输出一个 txt 文件。
     支持 checkpoint：每页完成后保存进度，中断后再次运行可从上次位置恢复。
 
     :param pdf_path: 输入的 PDF 文件路径
@@ -138,7 +140,7 @@ def ocr_pdf_to_txt(
             text_detection_model_name="PP-OCRv5_mobile_det",
             text_recognition_model_name="PP-OCRv5_mobile_rec",
         )
-    progress_file = txt_path.parent / ".pdf_ocr_progress.txt"
+    progress_file = txt_path.parent / ".ocr_p2t_progress.txt"
 
     def show_progress(current: int, total_pages: int) -> None:
         pct = 100.0 * current / total_pages
@@ -202,7 +204,7 @@ def ocr_pdf_to_txt(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="将 PDF 扫描件逐页 OCR 为文字，输出为一个 txt 文件（支持中文，显示进度）"
+        description="ocr_p2t：将 PDF 扫描件逐页 OCR 为文字，输出为一个 txt 文件（支持中文，显示进度，断点续跑）"
     )
     parser.add_argument("pdf", type=str, help="输入的 PDF 文件路径")
     parser.add_argument("-o", "--output", type=str, default=None, help="输出的 txt 文件路径（默认与 PDF 同目录同主名）")

@@ -11,12 +11,12 @@ __pycache__/
 dist/
 build/
 
-# 运行产物与 checkpoint（不提交到仓库）
+# ocr_p2t 运行产物与 checkpoint（不提交到仓库）
 *.pdf
 *.txt
-!requirements*.txt
-.pdf_ocr_checkpoint_*.json
-.pdf_ocr_progress.txt
+!requirements.txt
+.ocr_p2t_checkpoint_*.json
+.ocr_p2t_progress.txt
 *.log
 
 # 系统与编辑器

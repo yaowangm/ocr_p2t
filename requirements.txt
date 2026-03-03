@@ -1,5 +1,5 @@
-# PDF OCR 转 TXT 所需依赖（与项目其他依赖分开，可按需安装）
-# 安装: pip install -r requirements-pdf-ocr.txt
+# ocr_p2t 所需依赖
+# 安装: pip install -r requirements.txt
 # 注意：请使用 paddlepaddle 3.2.2，3.3+ 在 CPU 上有 oneDNN 推理 bug
 
 PyMuPDF>=1.23.0
