@@ -1,0 +1,26 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 运行产物与 checkpoint（不提交到仓库）
+*.pdf
+*.txt
+!requirements*.txt
+.pdf_ocr_checkpoint_*.json
+.pdf_ocr_progress.txt
+*.log
+
+# 系统与编辑器
+.DS_Store
+.idea/
+*.swp
+*.swo
